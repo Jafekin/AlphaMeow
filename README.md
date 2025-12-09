@@ -41,8 +41,6 @@ AlphaMeow/
         └── third_party/            # iniparser & OpenCV 4.5.5
 ```
 
-> 说明：`scenario` → `applications`、`smp` → `samples`、`works_v0.N` → `hi3516_ai_core` 的重命名让模块语义更清晰，同时同步了 `BUILD.gn` 与 `hi3516_ai_core.mk` 依赖链。
-
 ## 快速开始
 
 ### 1. 获取代码
