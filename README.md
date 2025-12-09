@@ -46,7 +46,7 @@ AlphaMeow/
 ### 1. 获取代码
 
 ```powershell
-git clone https://github.com/<your-org>/AlphaMeow.git --recurse-submodules
+git clone https://github.com/Jafekin/AlphaMeow.git --recurse-submodules
 # 若已克隆
 git submodule update --init --recursive
 ```
@@ -107,4 +107,5 @@ git submodule update --init --recursive
 Copyright (c) 2024 大傻猫启动
 
 本仓库包含的第三方组件（如 OpenCV、iniparser）遵循其各自许可证，请在分发前确认依赖许可兼容性。
+
 
