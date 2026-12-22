@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/hero-phone.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.webp">
+    <img src="assets/readme/hero-light.webp" width="100%" alt="AlphaMeow：会看棋盘，也会自己落子。木色象棋盘上有炮和卒，一枚长着猫耳朵的红色喵字棋子正向右落子。">
+  </picture>
+</p>
+
 # AlphaMeow
 
 AlphaMeow 是一套围绕“视觉 + 控制 + 云端 AI”打造的智慧象棋机器人解决方案，依托 HiSilicon Hi3516 (Taurus/Pegasus) 视觉平台和 Hi3861 无线微控制器配合华为云，实现棋子识别、策略推理、语音交互及机械臂操控。

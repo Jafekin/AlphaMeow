@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Jafekin/AlphaMeow 的 README 首图。图形：名字里有猫，做的是下象棋的机器人，于是棋子长出了耳朵。
+     改完在仓库根目录重新导出：
+       python3 <readme-bones>/scripts/render.py html assets/readme/src/hero.html assets/readme/hero.webp \
+         --size 1200x480 --themes light,dark --phone 720x760 -->
+<html lang="zh-CN">
+<meta charset="utf-8"><title>AlphaMeow</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Baloo+2:wght@800&family=Noto+Sans+SC:wght@900&display=swap");
+  :root {
+    --board: #F0C27B;
+    --ink: #3B1D0A;
+    --grid: #8A5220;
+    --piece: #FBE7C2;
+    --piece-ink: #3B1D0A;
+    --cat: #C4281C;
+    --cat-fill: #FBE7C2;
+  }
+  :root[data-theme=dark] {
+    --board: #231911;
+    --ink: #F7E1BE;
+    --grid: #6E4B2A;
+    --piece: #362619;
+    --piece-ink: #F3D9B1;
+    --cat: #FF6E5E;
+    --cat-fill: #321F1B;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  .board {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: var(--board);
+    overflow: hidden;
+    color: var(--ink);
+  }
+  h1 {
+    position: absolute;
+    left: 58px;
+    top: 132px;
+    font: 800 108px/1 "Baloo 2", sans-serif;
+    letter-spacing: -.03em;
+  }
+  p {
+    position: absolute;
+    left: 64px;
+    top: 276px;
+    font: 900 34px/1.4 "Noto Sans SC", sans-serif;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+  .svg-desk { display: block; }
+  .svg-phone { display: none; }
+  text {
+    font-family: "Ma Shan Zheng", serif;
+    text-anchor: middle;
+  }
+  .grid { stroke: var(--grid); stroke-width: 4; fill: none; }
+  .move-line { stroke: var(--cat); stroke-width: 7; stroke-dasharray: 4 18; stroke-linecap: round; }
+  .origin-ring { fill: none; stroke: var(--cat); stroke-width: 5; stroke-dasharray: 12 12; opacity: .7; }
+  .piece-outer { fill: var(--piece); stroke: var(--piece-ink); stroke-width: 7; }
+  .piece-inner { fill: none; stroke: var(--piece-ink); stroke-width: 3; }
+  .piece-char { fill: var(--piece-ink); }
+  .cat-stroke { stroke: var(--cat); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+  .cat-fill { fill: var(--cat-fill); }
+  .cat-char { fill: var(--cat); }
+
+  @media (max-width: 800px) {
+    .svg-desk { display: none; }
+    .svg-phone { display: block; }
+    h1 {
+      left: 46px;
+      top: 42px;
+      font-size: 98px;
+    }
+    p {
+      left: 50px;
+      top: 162px;
+      font-size: 38px;
+      line-height: 1.3;
+    }
+    .br-d { display: none; }
+  }
+</style>
+<body>
+  <div class="board">
+    <svg class="svg-desk" width="1200" height="480" viewBox="0 0 1200 480">
+      <g class="grid">
+        <path d="M690 60H1200M690 240H1200M690 420H1200M690 0V480M870 0V480M1050 0V480"/>
+      </g>
+      <path class="move-line" d="M870 240H1030"/>
+      <circle class="origin-ring" cx="870" cy="240" r="62"/>
+      <g>
+        <circle class="piece-outer" cx="690" cy="420" r="68"/>
+        <circle class="piece-inner" cx="690" cy="420" r="54"/>
+        <text class="piece-char" x="690" y="450" font-size="88">卒</text>
+      </g>
+      <g>
+        <circle class="piece-outer" cx="870" cy="60" r="68"/>
+        <circle class="piece-inner" cx="870" cy="60" r="54"/>
+        <text class="piece-char" x="870" y="90" font-size="88">炮</text>
+      </g>
+      <g class="cat-stroke">
+        <path class="cat-fill" d="M976 196 982 96 1040 142ZM1124 196 1118 96 1060 142Z"/>
+        <circle class="cat-fill" cx="1050" cy="240" r="92"/>
+        <circle fill="none" cx="1050" cy="240" r="75" stroke-width="4"/>
+        <path d="M944 226 906 216M944 252 904 256M1156 226 1194 216M1156 252 1196 256" stroke-width="6"/>
+      </g>
+      <text class="cat-char" x="1050" y="282" font-size="122">喵</text>
+    </svg>
+
+    <svg class="svg-phone" width="720" height="760" viewBox="0 0 720 760">
+      <g class="grid">
+        <path d="M0 340H720M0 505H720M0 670H720M120 260V760M320 260V760M520 260V760"/>
+      </g>
+      <path class="move-line" d="M320 505H498"/>
+      <circle class="origin-ring" cx="320" cy="505" r="58"/>
+      <g>
+        <circle class="piece-outer" cx="120" cy="670" r="64"/>
+        <circle class="piece-inner" cx="120" cy="670" r="50"/>
+        <text class="piece-char" x="120" y="698" font-size="82">卒</text>
+      </g>
+      <g>
+        <circle class="piece-outer" cx="320" cy="340" r="64"/>
+        <circle class="piece-inner" cx="320" cy="340" r="50"/>
+        <text class="piece-char" x="320" y="368" font-size="82">炮</text>
+      </g>
+      <g class="cat-stroke">
+        <path class="cat-fill" d="M452 464 456 370 510 412ZM588 464 584 370 530 412Z"/>
+        <circle class="cat-fill" cx="520" cy="505" r="86"/>
+        <circle fill="none" cx="520" cy="505" r="70" stroke-width="4"/>
+        <path d="M422 492 386 482M422 516 384 520M618 492 654 482M618 516 656 520" stroke-width="6"/>
+      </g>
+      <text class="cat-char" x="520" y="544" font-size="114">喵</text>
+    </svg>
+
+    <h1>AlphaMeow</h1>
+    <p>会看棋盘，<br class="br-d">也会自己落子。</p>
+  </div>
+</body>
+</html>
